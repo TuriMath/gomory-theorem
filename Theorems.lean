@@ -2,3 +2,4 @@
 import Theorems.GomoryTheorem.A
 import Theorems.GomoryTheorem.B
 import Theorems.GomoryTheorem.Equiv
+import Theorems.GomoryTheorem.Proof
