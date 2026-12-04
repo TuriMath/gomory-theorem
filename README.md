@@ -1,27 +1,22 @@
-# <Theorem name>
+# Gomory's theorem (mutilated chessboard)
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Take the standard `8 × 8` board, with squares `Fin 8 × Fin 8` and dominoes given by the edges of the grid graph `pathGraph 8 □ pathGraph 8` (two squares sharing an edge). If two distinct squares `a` and `b` are removed, the remaining squares can be tiled by dominoes (a matching whose vertex set is exactly the complement of `{a, b}`) if and only if the removed squares have different colours, i.e. `(i + j) % 2` differs for `a` and `b`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Mutilated chessboard problem" (the target of "Gomory's theorem"); R. E. Gomory; R. Honsberger, *Mathematical Gems I*, MAA 1973, ch. 7.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/GomoryTheorem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+**Same colour:** a tiling pairs each remaining square with its partner, and the partner map is a colour-swapping involution, so the two colours would occur equally often among the remaining squares. Removing two squares of the same colour leaves a colour count of 30 against 32, a contradiction. **Different colours:** an explicit Hamiltonian cycle of the board is checked by `decide`. Removing two squares of different colours cuts it into two arcs of even length, and each arc is paired off consecutively using an arithmetic function `g` (its properties, `g_spec`, are discharged by `omega`).
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `Finset.card_bij'`, `Finset.card_erase_of_mem`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
