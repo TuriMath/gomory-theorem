@@ -1,0 +1,14 @@
+{
+  "slug": "GomoryTheorem",
+  "issue": "TuriMath/gomory-theorem#1",
+  "tier": 3,
+  "source": "Gomory's theorem (mutilated chessboard), Wikipedia 'Mutilated chessboard problem'; Honsberger, Mathematical Gems I, ch. 7",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Finset.card_bij'", "Finset.card_erase_of_mem"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Same colour: partner is a colour-swapping involution, so equal colour counts, contradicting 30 vs 32. Different colours: explicit Hamiltonian cycle (checked by decide), two arcs of even length paired consecutively via arithmetic function g (omega). First attempt of split_ifs+omega timed out; factored into g_spec."
+}
