@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+1506a4f10450ff61cb9d7d2027cfcfb0b2e0575c6a5ce9d2e7171463fd55345f  Theorems/GomoryTheorem/A.lean
+1c2a0dda2e1260999963483f07804b6576ee97ccb2282d303c33082ca01db0eb  Theorems/GomoryTheorem/B.lean
+2713060519e2be4aaf455dc050eeb6e74a397785bb8ac11671945450e09ac592  Theorems/GomoryTheorem/Equiv.lean
